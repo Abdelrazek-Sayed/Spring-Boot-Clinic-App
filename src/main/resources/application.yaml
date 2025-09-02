@@ -1,0 +1,8 @@
+#spring.application.name=clinic
+
+  application:
+    name: clinic
+
+  server:
+    port: 9090
+
