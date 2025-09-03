@@ -1,11 +1,11 @@
 package com.hospital.clinic.controller;
 
 
-import com.hospital.clinic.controller.services.PatientService;
+import com.hospital.clinic.models.Patient;
+import com.hospital.clinic.services.PatientService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class PatientController {
@@ -24,7 +24,17 @@ public class PatientController {
     }
 
     @GetMapping("/print-name-upper")
-    public String printName() {
-        return patientService.printName("man");
+    public ResponseEntity printName() {
+        return ResponseEntity.ok(patientService.printName("man"));
+    }
+
+    @GetMapping("/list-patients")
+    public ResponseEntity listPatients() {
+        return ResponseEntity.ok(patientService.listPatients());
+    }
+
+    @PostMapping("/add-new-patient")
+    public ResponseEntity addPatient(@RequestBody Patient patient) {
+        return ResponseEntity.ok(patient);
     }
 }
